@@ -1,34 +1,28 @@
-// llmNode.js
+import { Position } from 'reactflow';
+import { BaseNode } from './baseNode';
 
-import { Handle, Position } from 'reactflow';
-
-export const LLMNode = ({ id, data }) => {
-
+export const LLMNode = ({ id }) => {
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-system`}
-        style={{top: `${100/3}%`}}
-      />
-      <Handle
-        type="target"
-        position={Position.Left}
-        id={`${id}-prompt`}
-        style={{top: `${200/3}%`}}
-      />
-      <div>
-        <span>LLM</span>
-      </div>
-      <div>
-        <span>This is a LLM.</span>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-response`}
-      />
-    </div>
+    <BaseNode
+      title="LLM"
+      subtitle="Prompt processor"
+      handles={[
+        {
+          type: 'target',
+          position: Position.Left,
+          id: `${id}-system`,
+          style: { top: '35%' },
+        },
+        {
+          type: 'target',
+          position: Position.Left,
+          id: `${id}-prompt`,
+          style: { top: '70%' },
+        },
+        { type: 'source', position: Position.Right, id: `${id}-response` },
+      ]}
+    >
+      <p className="vs-node__copy">Uses system and user prompt inputs to generate a response.</p>
+    </BaseNode>
   );
-}
+};
